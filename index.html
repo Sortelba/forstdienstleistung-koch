@@ -418,6 +418,26 @@
     footer .vorne { bottom: 0; z-index: 2; }
     .riesig { position: relative; z-index: 1; color: #15261c; }
 
+    /* ---------- Weihnachtsgruß (bis 28.12.) ---------- */
+    .gruss { border: 0; padding: 0; margin: auto; width: min(440px, calc(100vw - 32px)); background: var(--span); color: var(--text-dunkel);
+      box-shadow: 0 40px 90px -20px rgba(0,0,0,.85); overflow: hidden; text-align: center; }
+    .gruss::backdrop { background: rgba(5,10,7,.78); backdrop-filter: blur(5px); }
+    .gruss[open] { animation: gruss-auf .45s cubic-bezier(.2,.9,.3,1.2); }
+    @keyframes gruss-auf { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+    .gruss-kopf { position: relative; height: 150px; background: radial-gradient(120% 90% at 50% 0%, #22392c, var(--kohle)); overflow: hidden; }
+    .gruss-kopf svg { position: absolute; left: 50%; bottom: -2px; transform: translateX(-50%); width: 320px; }
+    .gruss-kopf .stern { position: absolute; left: 50%; top: 14px; width: 26px; transform: translateX(-50%); color: #ffd27a; filter: drop-shadow(0 0 10px rgba(255,210,122,.8)); }
+    .schnee { position: absolute; inset: 0; pointer-events: none; }
+    .schnee i { position: absolute; top: -10px; width: 4px; height: 4px; border-radius: 50%; background: #fff; opacity: .85; animation: rieseln linear infinite; }
+    @keyframes rieseln { to { transform: translate(14px, 170px); } }
+    .gruss-text { padding: 26px 30px 30px; }
+    .gruss-text .mono { color: var(--spray-dunkel); }
+    .gruss-text h2 { font-size: 3rem; margin: 10px 0 14px; }
+    .gruss-text p { color: var(--text-dunkel-2); margin-bottom: 10px; }
+    .gruss-text .von { font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; font-size: 1.9rem; color: var(--spray-dunkel); margin: 6px 0 20px; }
+    .gruss-text .knopf { width: 100%; }
+    @media (prefers-reduced-motion: reduce) { .schnee { display: none; } .gruss[open] { animation: none; } }
+
     /* ---------- Einblenden ---------- */
     .js .auf { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
     .js .auf.da { opacity: 1; transform: none; }
@@ -617,6 +637,29 @@
       <figure><button type="button" data-gross="bilder/web/seilwinde-hof.webp"><img src="bilder/web/seilwinde-hof.webp" width="900" height="1200" loading="lazy" alt="Schlepper mit Seilwinde"></button><figcaption class="mono"><b>09</b>Einsatzbereit</figcaption></figure>
     </div>
   </section>
+  <!-- ========== WEIHNACHTSGRUSS: erscheint bei jedem Aufruf bis einschließlich 28.12. ========== -->
+  <dialog class="gruss" id="gruss" aria-labelledby="gruss-titel">
+    <div class="gruss-kopf" aria-hidden="true">
+      <div class="schnee" id="schnee"></div>
+      <svg class="stern" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.9 7.1L22 9l-5.5 4.8L18.2 21 12 17.3 5.8 21l1.7-7.2L2 9l7.1-.9z"/></svg>
+      <svg viewBox="0 0 320 110"><g fill="#4f7f60">
+        <path d="M160 6l26 40h-12l20 30h-14l22 34H118l22-34h-14l20-30h-12z"/>
+        <path d="M92 40l18 28h-8l14 21h-10l15 21H51l15-21H56l14-21h-8z" opacity=".85"/>
+        <path d="M228 40l18 28h-8l14 21h-10l15 21H187l15-21h-10l14-21h-8z" opacity=".85"/>
+        <path d="M38 66l12 19h-6l10 14h-7l9 11H12l9-11h-7l10-14h-6z" opacity=".7"/>
+        <path d="M282 66l12 19h-6l10 14h-7l9 11h-44l9-11h-7l10-14h-6z" opacity=".7"/>
+      </g></svg>
+    </div>
+    <div class="gruss-text">
+      <p class="mono">— Forstdienstleistung Koch</p>
+      <h2 class="plakat" id="gruss-titel">Frohe Weihnachten!</h2>
+      <p>Ich wünsche Ihnen und Ihrer Familie schöne Feiertage, ein paar ruhige Tage und einen guten Rutsch ins neue Jahr.</p>
+      <p>Danke, dass Sie vorbeischauen!</p>
+      <div class="von">Lenny Koch</div>
+      <button type="button" class="knopf orange" id="gruss-danke">Danke</button>
+    </div>
+  </dialog>
+
   <dialog class="lightbox" id="lightbox">
     <button type="button" class="zu" id="lightbox-zu" aria-label="Schließen">×</button>
     <img alt="">
@@ -893,6 +936,21 @@
     const schritt = () => film.querySelector('figure').getBoundingClientRect().width + 18;
     document.getElementById('film-weiter').addEventListener('click', () => film.scrollBy({ left: schritt(), behavior: 'smooth' }));
     document.getElementById('film-zurueck').addEventListener('click', () => film.scrollBy({ left: -schritt(), behavior: 'smooth' }));
+
+    // Weihnachtsgruß: bei jedem Aufruf bis einschließlich 28. Dezember 2026
+    (() => {
+      const gruss = document.getElementById('gruss');
+      if (!gruss || new Date() >= new Date(2026, 11, 29)) return;
+      const schnee = document.getElementById('schnee');
+      for (let i = 0; i < 28; i++) {
+        const f = document.createElement('i');
+        const g = 2 + Math.random() * 3;
+        f.style.cssText = `left:${Math.random() * 100}%;width:${g}px;height:${g}px;opacity:${.4 + Math.random() * .5};animation-duration:${4 + Math.random() * 5}s;animation-delay:${-Math.random() * 8}s`;
+        schnee.appendChild(f);
+      }
+      gruss.showModal();
+      document.getElementById('gruss-danke').addEventListener('click', () => gruss.close());
+    })();
 
     // Bilder groß anzeigen
     const lb = document.getElementById('lightbox');
