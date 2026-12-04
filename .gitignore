@@ -6,3 +6,6 @@ bilder/Lenny an der arbeit/
 bilder/bearbeitet/
 bilder/bearbeitet-kinolook-alt/
 bilder/*.zip
+
+# Grafiken nur für lokal
+KOCH-Schriftzug-Wald.png
