@@ -8,7 +8,9 @@
   <meta name="theme-color" content="#0c1510">
   <meta property="og:title" content="Forstdienstleistung Koch">
   <meta property="og:description" content="Holzernte, Holzrückung & Baumfällungen – vom gelernten Forstwirt Lenny Koch.">
-  <meta property="og:image" content="bilder/web/lenny-portraet.webp">
+  <meta property="og:image" content="https://forstdienstleistung-koch.de/bilder/web/lenny-portraet.webp">
+  <meta property="og:url" content="https://forstdienstleistung-koch.de/">
+  <link rel="canonical" href="https://forstdienstleistung-koch.de/">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121412'/%3E%3Ccircle cx='32' cy='32' r='17' fill='%23ff5a1f'/%3E%3C/svg%3E">
   <link rel="preload" as="image" href="bilder/web/lenny-hero-breit-1250.webp" imagesrcset="bilder/web/lenny-hero-breit-1250.webp 1250w, bilder/web/lenny-hero-breit.webp 2500w" imagesizes="100vw" media="(min-width: 861px)">
@@ -19,6 +21,7 @@
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "name": "Forstdienstleistung Koch",
+    "url": "https://forstdienstleistung-koch.de/",
     "description": "Forstdienstleistungen: Holzernte, Holzrückung und Baumfällungen.",
     "founder": "Lenny Koch",
     "image": "bilder/web/lenny-portraet.webp",
@@ -63,7 +66,7 @@
       --plakat: "HelveticaNeue-CondensedBlack", "Helvetica Neue Condensed Black", "Bahnschrift Condensed", "Bahnschrift", "Roboto Condensed", "sans-serif-condensed", "Arial Narrow", "Helvetica Neue", Impact, sans-serif;
       --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Roboto Mono", "Liberation Mono", monospace;
       --text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --rand: max(16px, calc((100vw - 1200px) / 2));
+      --rand: clamp(18px, 4vw, 76px);   /* Seitenrand: wächst mit dem Fenster, max. ca. 2 cm */
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; scroll-padding-top: 70px; }
