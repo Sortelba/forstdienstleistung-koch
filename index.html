@@ -163,24 +163,6 @@
     .knopf.gross span { transition: transform .2s; }
     .knopf.gross:hover span { transform: translateX(5px); }
     @media (max-width: 520px) { .knopf.gross { width: 100%; } }
-    /* Fenster mit Telefon und E-Mail */
-    .fenster { border: 0; padding: 0; margin: auto; width: min(460px, calc(100vw - 32px)); background: var(--kohle-2); color: var(--text-hell);
-      border-top: 5px solid var(--spray); box-shadow: 0 40px 80px -20px rgba(0,0,0,.8); }
-    .fenster::backdrop { background: rgba(5,10,7,.75); backdrop-filter: blur(4px); }
-    .fenster[open] { animation: aufklappen .25s ease; }
-    @keyframes aufklappen { from { opacity: 0; transform: translateY(14px); } }
-    .fenster-innen { padding: 30px 30px 26px; position: relative; }
-    .fenster h2 { font-size: 2.6rem; margin: 8px 0 6px; }
-    .fenster .mono { color: var(--spray); }
-    .fenster p.unterzeile { color: var(--text-hell-2); margin-bottom: 22px; }
-    .fenster .wege a { display: flex; align-items: center; gap: 16px; padding: 18px 4px; text-decoration: none; border-top: 1px solid var(--linie-hell); transition: color .15s; }
-    .fenster .wege a:last-child { border-bottom: 1px solid var(--linie-hell); }
-    .fenster .wege a:hover { color: var(--spray); }
-    .fenster .wege svg { width: 22px; height: 22px; flex: none; color: var(--spray); }
-    .fenster .wege small { display: block; font-family: var(--mono); font-size: .66rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-hell-2); }
-    .fenster .wege b { font-size: 1.25rem; font-weight: 600; word-break: break-all; }
-    .fenster .zu-knopf { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; background: none; border: 2px solid var(--linie-hell); color: var(--text-hell); font-size: 1.4rem; cursor: pointer; }
-    .fenster .zu-knopf:hover { border-color: var(--spray); color: var(--spray); }
     .hero-bild { position: absolute; inset: 70px 0 0 0; z-index: 0; overflow: hidden; background: var(--kohle-2); }
     .hero-bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 15%; }
     .hero-bild::after { content: ""; position: absolute; inset: 0;
@@ -486,7 +468,7 @@
       <h1 class="plakat"><span>Ich mach'</span><span class="gesprueht">Holz.<svg><use href="#strich"/></svg></span></h1>
       <p class="lead"><strong>Holzernte, Holzrückung und Baumfällungen.</strong> Gemacht von Lenny Koch, gelerntem Forstwirt – mit Säge, Schlepper und Seilwinde. Und mit dem Anspruch, dass es hinterher ordentlich aussieht.</p>
       <div class="cta">
-        <button type="button" class="knopf orange gross" id="anfragen-knopf" aria-haspopup="dialog" aria-controls="kontakt-fenster">Anfragen <span aria-hidden="true">→</span></button>
+        <a class="knopf orange gross" href="#kontakt">Anfragen <span aria-hidden="true">→</span></a>
       </div>
       <button type="button" class="ton mono" id="ton" aria-pressed="false"><span class="balken" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ton-text">Wald anhören</span></button>
     </div>
@@ -637,18 +619,6 @@
       <figure><button type="button" data-gross="bilder/web/seilwinde-hof.webp"><img src="bilder/web/seilwinde-hof.webp" width="900" height="1200" loading="lazy" alt="Schlepper mit Seilwinde"></button><figcaption class="mono"><b>09</b>Einsatzbereit</figcaption></figure>
     </div>
   </section>
-  <dialog class="fenster" id="kontakt-fenster" aria-labelledby="fenster-titel">
-    <div class="fenster-innen">
-      <button type="button" class="zu-knopf" id="fenster-zu" aria-label="Schließen">×</button>
-      <p class="mono">— Anfragen</p>
-      <h2 class="plakat" id="fenster-titel">So erreichen<br>Sie mich</h2>
-      <p class="unterzeile">Einfach anrufen oder kurz schreiben – ich melde mich.</p>
-      <div class="wege">
-        <a href="tel:+4915202835656"><svg aria-hidden="true"><use href="#i-tel"/></svg><span><small>Telefon</small><b>0152 0283 5656</b></span></a>
-        <a href="mailto:lenko33@yahoo.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span><small>E-Mail</small><b>lenko33@yahoo.com</b></span></a>
-      </div>
-    </div>
-  </dialog>
   <dialog class="lightbox" id="lightbox">
     <button type="button" class="zu" id="lightbox-zu" aria-label="Schließen">×</button>
     <img alt="">
@@ -928,12 +898,6 @@
     const schritt = () => film.querySelector('figure').getBoundingClientRect().width + 18;
     document.getElementById('film-weiter').addEventListener('click', () => film.scrollBy({ left: schritt(), behavior: 'smooth' }));
     document.getElementById('film-zurueck').addEventListener('click', () => film.scrollBy({ left: -schritt(), behavior: 'smooth' }));
-
-    // Anfragen-Fenster
-    const fenster = document.getElementById('kontakt-fenster');
-    document.getElementById('anfragen-knopf').addEventListener('click', () => fenster.showModal());
-    document.getElementById('fenster-zu').addEventListener('click', () => fenster.close());
-    fenster.addEventListener('click', e => { if (e.target === fenster) fenster.close(); });
 
     // Bilder groß anzeigen
     const lb = document.getElementById('lightbox');
