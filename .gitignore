@@ -1,0 +1,8 @@
+# Nur die Website wird hochgeladen – Originale und Arbeitsdateien bleiben lokal
+.DS_Store
+.claude/
+T-Shirt-Druck/
+bilder/Lenny an der arbeit/
+bilder/bearbeitet/
+bilder/bearbeitet-kinolook-alt/
+bilder/*.zip
